@@ -4,6 +4,8 @@ version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "saturday"
@@ -12,6 +14,8 @@ updates:
     open-pull-requests-limit: 20
   - package-ecosystem: "docker"
     directory: "/"
+    cooldown:
+      default-days: 7
     # The builder must match the Distroless runtime's CPython 3.13 ABI.
     # Keep digest/patch updates; interpreter upgrades require a coordinated migration.
     ignore:
@@ -25,6 +29,8 @@ updates:
     open-pull-requests-limit: 20
   - package-ecosystem: "github-actions"
     directory: "/"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "saturday"

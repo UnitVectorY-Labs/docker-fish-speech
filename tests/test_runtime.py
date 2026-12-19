@@ -26,8 +26,12 @@ class RuntimeTests(unittest.TestCase):
         subprocess.run(['ffprobe', '-version'], check=True, stdout=subprocess.DEVNULL)
 
     def test_cpu_imports(self):
-        self.assertEqual(torch.__version__, torchaudio.__version__)
+        self.assertTrue(torch.__version__.endswith("+cu130"), torch.__version__)
+        self.assertTrue(torchaudio.__version__.endswith("+cu130"), torchaudio.__version__)
         self.assertEqual(torch.version.cuda, "13.0")
+        resampled = torchaudio.functional.resample(torch.zeros(1, 1600), 16000, 44100)
+        self.assertEqual(resampled.shape[0], 1)
+        self.assertGreater(resampled.shape[1], 0)
         if platform.machine() == "aarch64":
             flags = torch._C._cuda_getArchFlags().split()
             print('Compiled CUDA architectures:', flags)
