@@ -37,7 +37,7 @@ RUN python /tmp/collect_runtime.py \
     && mkdir -p /runtime-root/home/llama/.cache /runtime-root/app/checkpoints/s2-pro \
     && chown -R 1000:1000 /runtime-root/home/llama
 
-FROM gcr.io/distroless/python3-debian13:nonroot@sha256:6c4cb3bfa4b555429dd19541796a6ba6b30c84675b460bd0bd5072f7d5bdae71 AS runtime
+FROM gcr.io/distroless/python3-debian13:nonroot@sha256:ea9e345788506e3b546f48ac256f461ab4c98bd08360878ae27fb1ec500304f0 AS runtime
 ARG FISH_REF=bdd39477922a89b904c6f2c7397f2a9bbcc60a0c
 LABEL org.opencontainers.image.source="https://github.com/UnitVectorY-Labs/docker-fish-speech" \
       org.opencontainers.image.title="Fish Speech S2-Pro Distroless CUDA inference runtime" \
