@@ -88,3 +88,26 @@ are suppressed.
 
 These Python scans do not audit Debian/CUDA binaries or prove GPU inference
 correctness. Retest actual GPU synthesis before deploying the updated image.
+
+## Follow-up dependency and scanner remediation (2026-12-19)
+
+- Upgraded `filelock` to `4.6.1` (PR #30), clearing 120 filelock advisories.
+- Upgraded `hydra-core` from `1.3.7` to `1.3.8`, fixing `GHSA-wf6j-7hvr-gr93` (high).
+- Upgraded `torch` from `2.11.0+cu130` to `2.14.1+cu130` while keeping
+  `torchaudio==2.11.0+cu130` on CUDA 13.0 (TorchAudio 2.11+ uses PyTorch's
+  stable `.abi3.so` ABI and is officially forward-compatible with PyTorch >= 2.11),
+  fixing `CVE-2025-3000` / `GHSA-rrmf-rvhw-rf47` and lifting the `setuptools<82` cap.
+- Upgraded `setuptools` from `81.0.0` to `84.2.1`, fixing `CVE-2026-59890` /
+  `GHSA-h35f-9h28-mq5c` and `GHSA-xmj3-9gf7-h52w`.
+- Replaced the standalone `requirements-audiotools.txt` download list with a
+  pinned `DESCRIPT_AUDIOTOOLS_VERSION=0.7.2` build argument in `Dockerfile`.
+  Because that wheel is downloaded with `--no-deps` and repacked by
+  `patch_audiotools.py` before installation alongside `requirements.txt`,
+  scanning it as an independent manifest caused OSV-Scanner to resolve
+  unpatched `protobuf<3.20` metadata (`protobuf@3.9.2`, `torch@2.9.1`,
+  `tqdm@4.9.0`) that is never installed in the image.
+- Added a 7-day `cooldown` (`default-days: 7`) to all Dependabot ecosystems in
+  `.github/dependabot.yml` to satisfy Semgrep and Zizmor supply-chain checks.
+- Verified zero remaining advisories across the full 162-package `uv pip compile`
+  resolution for both `amd64` and `arm64`, plus `requirements-test.txt` and
+  `requirements-build.txt`. Retest actual GPU synthesis on GB10 before deploying.

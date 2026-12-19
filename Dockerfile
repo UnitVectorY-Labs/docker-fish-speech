@@ -11,8 +11,9 @@ RUN pip install -r /tmp/requirements/requirements-torch.txt \
     && sed '/^--/d' /tmp/requirements/requirements-torch.txt > /tmp/torch-constraints.txt
 COPY requirements*.txt /tmp/requirements/
 COPY patch_audiotools.py collect_runtime.py fix_nvidia_wheel_tag.py /tmp/
+ARG DESCRIPT_AUDIOTOOLS_VERSION=0.7.2
 RUN pip install -r /tmp/requirements/requirements-build.txt \
-    && pip download --no-deps -r /tmp/requirements/requirements-audiotools.txt -d /tmp/audiotools-original \
+    && pip download --no-deps "descript-audiotools==${DESCRIPT_AUDIOTOOLS_VERSION}" -d /tmp/audiotools-original \
     && wheel unpack /tmp/audiotools-original/descript_audiotools-*.whl -d /tmp/audiotools-unpacked \
     && python /tmp/patch_audiotools.py \
     && mkdir -p /tmp/audiotools-patched \

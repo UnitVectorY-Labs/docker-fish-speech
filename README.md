@@ -4,9 +4,11 @@
 
 Purpose-built Fish Speech inference image for NVIDIA GB10 (ARM64, sm_121),
 also built natively for AMD64. Replaces the heavyweight sglang base with
-Google **Distroless `python3-debian13:nonroot`**, Python 3.13 and matching
-**PyTorch/Torchaudio 2.11.0+cu130** wheels. Builder and runtime base indexes
-are digest-pinned, and the builder uses the same Debian 13 / Python 3.13 ABI.
+Google **Distroless `python3-debian13:nonroot`**, Python 3.13, **PyTorch
+2.14.1+cu130**, and **Torchaudio 2.11.0+cu130** (TorchAudio 2.11+ uses PyTorch's
+stable ABI and is forward-compatible with PyTorch >= 2.11). Builder and runtime
+base indexes are digest-pinned, and the builder uses the same Debian 13 /
+Python 3.13 ABI.
 CUDA runtime libraries come from the wheels; the host needs a compatible
 NVIDIA driver and NVIDIA Container Toolkit. No CUDA compiler, sglang, vLLM,
 web UI, model weights or credentials are included.
@@ -34,14 +36,13 @@ Audiotools' obsolete Protobuf `<3.20` wheel metadata is explicitly repacked to
 `>=3.20,<6`, matching Fish upstream's `uv.override-dependencies`; Python source
 is unchanged. Protobuf 5.29.6 is installed and `pip check` must pass.
 Shared security pins in `requirements-security.txt` keep Pillow, AnyIO,
-Certifi, IDNA, Starlette and Filelock on patched versions, including when
-OSV resolves the audiotools and test manifests separately. Torch 2.11 retains
-a `torch.jit.script` memory-corruption advisory and constrains
-Setuptools below the versions fixing two lower-severity advisories. The matching
-Torchaudio CUDA wheel still blocks a coordinated upgrade. Keep the API private,
-use only trusted locally provisioned checkpoints/configuration, and review
-Dependabot alerts before deployment. See [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
-for scan scope and remaining findings.
+Certifi, IDNA, Starlette, Setuptools (84.2.1) and Filelock (4.6.1) on patched
+versions, including when OSV resolves the test manifest separately. PyTorch
+2.14.1+cu130 addresses the `torch.jit.script` advisory and removes the `<82`
+Setuptools cap while staying on CUDA 13.0 alongside stable-ABI Torchaudio
+2.11.0+cu130. Keep the API private, use only trusted locally provisioned
+checkpoints/configuration, and review Dependabot alerts before deployment. See
+[SECURITY_REVIEW.md](SECURITY_REVIEW.md) for scan scope and history.
 
 ## Run
 

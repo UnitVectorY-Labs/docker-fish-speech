@@ -2,7 +2,7 @@
 # Transformers 5.10 fixes the model-loading and save_pretrained advisories.
 transformers==5.10.2
 numpy==2.5.5
-hydra-core==1.3.7
+hydra-core==1.3.8
 natsort==8.4.0
 einops==0.8.1
 librosa==0.11.0
